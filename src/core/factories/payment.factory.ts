@@ -10,14 +10,10 @@ export class PaymentFactory {
 
   create(type: string): PaymentMethod {
     switch (type) {
-      case 'cc':
-        return this.injector.get(CreditCardPaymentService);
-      case 'paypal':
-        return this.injector.get(PaypalPaymentService);
-      case 'cash':
-        return this.injector.get(CashPaymentService);
-      default:
-        throw new Error(`Unsupported payment method: ${type}`);
+      case 'cc': return this.injector.get(CreditCardPaymentService);
+      case 'paypal': return this.injector.get(PaypalPaymentService);
+      case 'cash': return this.injector.get(CashPaymentService);
+      default: throw new Error(`Unsupported payment method: ${type}`);
     }
   }
 }

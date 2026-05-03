@@ -1,10 +1,14 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { PaymentMethod } from '../models/payment-method.model';
+import { SecureVerificationStrategy } from '../strategies/secure-verification.strategy';
 
 @Injectable({ providedIn: 'root' })
 export class CreditCardPaymentService implements PaymentMethod {
+  private strategy = inject(SecureVerificationStrategy);
+  
   name = 'Credit Card';
+
   pay(amount: number): string {
-    return `Connecting to bank... Verifying 3D Secure... $${amount} charged securely.`;
+    return this.strategy.processPayment(amount);
   }
 }
